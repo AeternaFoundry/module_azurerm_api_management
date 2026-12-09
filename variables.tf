@@ -105,6 +105,11 @@ Optional:
             - text (optional)
     - tenant_access (block):
         - enabled (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
     - virtual_network_configuration (block):
         - subnet_id (required)
 EOT
@@ -228,6 +233,12 @@ EOT
     }))
     tenant_access = optional(object({
       enabled = bool
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
     virtual_network_configuration = optional(object({
       subnet_id = string
